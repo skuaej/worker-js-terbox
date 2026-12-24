@@ -87,7 +87,7 @@ export default {
       return new Response("Not found", { status: 404, headers: corsHeaders() });
     }
 
-    const secret = (env.WORKER_SECRET || "").trim();
+    const secret = (env.WORKER_SECRET || "WORKER_SECRET").trim();
     const token = reqUrl.searchParams.get("t") || "";
     const data = await verifyToken(token, secret);
     if (!data) {
